@@ -246,7 +246,7 @@
   function initNav() {
     var tg = $(".nav-toggle"), menu = $("#menu");
     var page = document.body.getAttribute("data-page");
-    var cur = { home: "index.html", servicos: "servicos.html", meus: "meus-agendamentos.html" }[page];
+    var cur = { home: "index.html", servicos: "servicos.html", meus: "meus-agendamentos.html", clube: "clube.html" }[page];
     if (cur) $$('.nav-menu a[href="' + cur + '"]').forEach(function (a) { a.setAttribute("aria-current", "page"); });
     if (!tg || !menu) return;
     function close(focus) {
@@ -1035,7 +1035,7 @@
   initNav();
   if (document.body.getAttribute("data-page") === "login") initLogin();
   var page = document.body.getAttribute("data-page");
-  if (page === "home") initHome();
+  if (page === "home" || page === "clube") initHome();
   if (page === "servicos") initServicos();
   if (page === "agendar") initAgendar();
   if (page === "meus") initMine();
