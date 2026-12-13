@@ -435,12 +435,12 @@
 
   function renderSvcList() {
     var sel = getSel();
-    $("#cats").innerHTML = D.categorias.map(function (c) {
+    $("#cats").innerHTML = '<div class="cat-grid">' + D.categorias.map(function (c) {
       var list = D.servicos.filter(function (s) { return s.categoria === c.id; });
       return '<section class="cat" data-cat-sec="' + c.id + '" id="cat-' + c.id + '" aria-labelledby="ct-' + c.id + '">' +
         '<h2 id="ct-' + c.id + '">' + esc(c.nome) + " <span>" + plural(list.length, "serviço", "serviços") + "</span></h2>" +
         "<p>" + esc(c.descricao) + '</p><div class="svc-list">' + list.map(function (s) { return svcCard(s, sel.indexOf(s.id) >= 0); }).join("") + "</div></section>";
-    }).join("") + '<div class="no-results" id="no-results" hidden><p id="no-results-t"></p><button type="button" class="btn btn-ghost" id="clear-search">Limpar busca e filtros</button></div>' +
+    }).join("") + '</div><div class="no-results" id="no-results" hidden><p id="no-results-t"></p><button type="button" class="btn btn-ghost" id="clear-search">Limpar busca</button></div>' +
       '<p class="note svc-note">Lista, valores e durações de exemplo, a serem definidos com a barbearia.</p>';
     applyFilter(false);
   }
@@ -449,18 +449,15 @@
     var q = norm(svcState.q.trim());
     var shown = 0;
     $$(".sv").forEach(function (el) {
-      var ok = (svcState.cat === "todos" || el.getAttribute("data-cat") === svcState.cat) && (!q || el.getAttribute("data-search").indexOf(q) >= 0);
+      var ok = !q || el.getAttribute("data-search").indexOf(q) >= 0;
       el.hidden = !ok;
       if (ok) shown++;
     });
     $$("[data-cat-sec]").forEach(function (sec) { sec.hidden = !$$(".sv", sec).some(function (el) { return !el.hidden; }); });
-    $$(".chip").forEach(function (c) { c.setAttribute("aria-pressed", String(c.getAttribute("data-chip") === svcState.cat)); });
     var nr = $("#no-results");
     if (nr) {
       nr.hidden = shown > 0;
-      $("#no-results-t").textContent = svcState.q.trim()
-        ? "Nenhum serviço encontrado para “" + svcState.q.trim() + "”" + (svcState.cat !== "todos" ? " em " + catById[svcState.cat].nome : "") + "."
-        : "Nenhum serviço nesta categoria.";
+      $("#no-results-t").textContent = "Nenhum serviço encontrado para “" + svcState.q.trim() + "”.";
     }
     if (announce) $("#svc-status").textContent = shown ? plural(shown, "serviço encontrado", "serviços encontrados") : "Nenhum serviço encontrado";
   }
@@ -469,6 +466,9 @@
     var side = $("#side");
     if (!side) return;
     var sel = getSel(), t = totals(sel), tip = comboTip(sel);
+    side.hidden = !sel.length;
+    document.body.classList.toggle("has-side", sel.length > 0);
+    var lay = $(".svc-layout"); if (lay) lay.classList.toggle("with-side", sel.length > 0);
     var totalTxt = (t.aPartirDe ? "a partir de " : "") + money(t.preco);
     $("#side-items").innerHTML = sel.length
       ? sel.map(function (id) {
@@ -484,25 +484,15 @@
     var tipEl = $("#side-tip");
     tipEl.hidden = !tip;
     tipEl.innerHTML = tip ? tipHtml(tip) : "";
-    document.body.classList.toggle("tip-on", !!tip);
+    document.body.classList.toggle("tip-on", !!tip && sel.length > 0);
   }
 
   function initServicos() {
-    var params = new URLSearchParams(location.search);
-    var c = params.get("cat");
-    if (c && catById[c]) svcState.cat = c;
-    $("#chips").innerHTML = '<button type="button" class="chip" data-chip="todos" aria-pressed="true">Todos <em>' + D.servicos.length + "</em></button>" +
-      D.categorias.map(function (cat) {
-        var n = D.servicos.filter(function (s) { return s.categoria === cat.id; }).length;
-        return '<button type="button" class="chip" data-chip="' + cat.id + '" aria-pressed="false">' + esc(cat.nome) + " <em>" + n + "</em></button>";
-      }).join("");
     renderSvcList();
     renderSide();
 
     $("#busca").addEventListener("input", function (e) { svcState.q = e.target.value; applyFilter(true); });
     document.addEventListener("click", function (e) {
-      var chip = e.target.closest("[data-chip]");
-      if (chip) { svcState.cat = chip.getAttribute("data-chip"); applyFilter(true); return; }
       var add = e.target.closest("[data-svc-add]");
       if (add) {
         var id = add.getAttribute("data-svc-add");
@@ -517,7 +507,11 @@
           b.innerHTML = (on ? "✓ Adicionado" : "+ Adicionar") + '<span class="sr"> ' + esc(byId[id].nome) + "</span>";
         }
         renderSide(); updateCtas();
-        if (fromSide) { var h = $("#side h2"); if (h) { h.setAttribute("tabindex", "-1"); h.focus(); } }
+        if (fromSide) {
+          var h = $("#side h2");
+          if (h && !$("#side").hidden) { h.setAttribute("tabindex", "-1"); h.focus(); }
+          else { var cb2 = $('[data-svc-add="' + id + '"].add'); if (cb2) cb2.focus(); }
+        }
         return;
       }
       if (e.target.closest("[data-combo]")) {
@@ -526,7 +520,7 @@
         return;
       }
       if (e.target.closest("#clear-search")) {
-        svcState.q = ""; svcState.cat = "todos"; $("#busca").value = ""; applyFilter(true); $("#busca").focus();
+        svcState.q = ""; $("#busca").value = ""; applyFilter(true); $("#busca").focus();
       }
     });
   }

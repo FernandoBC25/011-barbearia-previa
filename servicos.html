@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
-<body data-page="servicos" class="has-side">
+<body data-page="servicos">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <div class="demo-banner" role="note">Prévia de layout criada por Ribeiro &amp; Bernardini · preços, horários e textos são exemplos</div>
 
@@ -47,7 +47,6 @@
       <h1>Serviços</h1>
       <p>Escolha um ou mais serviços, veja quanto tempo leva e quanto custa, e siga direto para o horário. Sem surpresa no final.</p>
       <div class="filters">
-        <div class="chips" id="chips" role="group" aria-label="Filtrar por categoria"></div>
         <div class="search">
           <label class="sr" for="busca">Buscar serviço</label>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7d8794" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
@@ -61,7 +60,7 @@
   <div class="w svc-layout">
     <div id="cats"></div>
 
-    <aside class="side" id="side" aria-labelledby="side-t">
+    <aside class="side" id="side" aria-labelledby="side-t" hidden>
       <div class="side-desk">
         <h2 id="side-t">Seu agendamento</h2>
         <ul class="items" id="side-items"></ul>
