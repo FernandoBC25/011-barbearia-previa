@@ -425,8 +425,8 @@
 
   function svcCard(s, on) {
     return '<article class="sv' + (on ? " on" : "") + '" data-id="' + s.id + '" data-cat="' + s.categoria + '" data-search="' + esc(norm(s.nome + " " + s.descricao + " " + catById[s.categoria].nome)) + '">' +
-      '<div class="ic">' + (ICONS[s.icone] || "") + '</div><div class="t">' +
-      "<h3>" + esc(s.nome) + (s.maisPedido ? '<span class="pop">Mais pedido</span>' : "") + "</h3>" +
+      '<div class="t"><div class="sv-head"><div class="ic">' + (ICONS[s.icone] || "") + "</div>" +
+      "<h3>" + esc(s.nome) + (s.maisPedido ? '<span class="pop">Mais pedido</span>' : "") + "</h3></div>" +
       "<p>" + esc(s.descricao) + "</p>" +
       '<div class="m"><div class="price">' + priceHtml(s) + '</div><span class="du">' + s.duracao + " min</span>" +
       '<button type="button" class="add" data-svc-add="' + s.id + '" aria-pressed="' + on + '">' +
@@ -437,7 +437,7 @@
     var sel = getSel();
     $("#cats").innerHTML = '<div class="cat-grid">' + D.categorias.map(function (c) {
       var list = D.servicos.filter(function (s) { return s.categoria === c.id; });
-      return '<section class="cat" data-cat-sec="' + c.id + '" id="cat-' + c.id + '" aria-labelledby="ct-' + c.id + '">' +
+      return '<section class="cat' + (list.length > 2 ? " cat-wide" : "") + '" data-cat-sec="' + c.id + '" id="cat-' + c.id + '" aria-labelledby="ct-' + c.id + '">' +
         '<h2 id="ct-' + c.id + '">' + esc(c.nome) + " <span>" + plural(list.length, "serviço", "serviços") + "</span></h2>" +
         "<p>" + esc(c.descricao) + '</p><div class="svc-list">' + list.map(function (s) { return svcCard(s, sel.indexOf(s.id) >= 0); }).join("") + "</div></section>";
     }).join("") + '</div><div class="no-results" id="no-results" hidden><p id="no-results-t"></p><button type="button" class="btn btn-ghost" id="clear-search">Limpar busca</button></div>' +
@@ -1025,7 +1025,34 @@
     if (e.target.closest("[data-sair]")) { try { localStorage.removeItem(KEY_LOGIN); } catch (err) { /* ignora */ } }
   });
 
+  function initTheme() {
+    var root = document.documentElement;
+    var SUN = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>';
+    var MOON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>';
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "theme-btn";
+    function paint() {
+      var light = root.getAttribute("data-theme") === "light";
+      btn.innerHTML = light ? MOON : SUN;
+      btn.setAttribute("aria-label", light ? "Ativar tema escuro" : "Ativar tema claro");
+      btn.title = btn.getAttribute("aria-label");
+      var mc = $('meta[name="theme-color"]'); if (mc) mc.content = light ? "#f5f8fd" : "#07090c";
+    }
+    btn.addEventListener("click", function () {
+      var light = root.getAttribute("data-theme") !== "light";
+      root.classList.add("no-tr"); setTimeout(function () { root.classList.remove("no-tr"); }, 60);
+      if (light) root.setAttribute("data-theme", "light"); else root.removeAttribute("data-theme");
+      try { localStorage.setItem("011tema", light ? "claro" : "escuro"); } catch (e) { /* ignora */ }
+      paint();
+    });
+    paint();
+    var spot = $(".nav-toggle") || $(".flow-bar .logo");
+    if (spot) spot.parentNode.insertBefore(btn, spot);
+    else if ($(".login-card")) $(".login-card").appendChild(btn);
+  }
+
   preloadFonts();
+  initTheme();
   initNav();
   if (document.body.getAttribute("data-page") === "login") initLogin();
   var page = document.body.getAttribute("data-page");

@@ -51,9 +51,7 @@ window.DATA_011 = {
   categorias: [
     { id: "cabelo", nome: "Cabelo", descricao: "Corte na tesoura e máquina, sempre com lavagem e finalização." },
     { id: "barba", nome: "Barba", descricao: "Toalha quente, navalha e produtos próprios para barba." },
-    { id: "combos", nome: "Combos", descricao: "Os mais pedidos, com valor especial." },
-    { id: "quimica", nome: "Química e camuflagem", descricao: "Cor, luzes e disfarce de grisalhos com acabamento natural." },
-    { id: "tratamentos", nome: "Tratamentos", descricao: "Cuidado para cabelo e couro cabeludo." },
+    { id: "combos", nome: "Completo", descricao: "Corte e barba juntos, com valor especial." },
   ],
 
   servicos: [
@@ -65,12 +63,6 @@ window.DATA_011 = {
     { id: "barba-express", categoria: "barba", nome: "Barba express", descricao: "Alinhamento rápido do contorno.", duracao: 20, preco: 35, icone: "navalha" },
     { id: "corte-barba", categoria: "combos", nome: "Corte + barba", descricao: "O combo completo — R$ 10 mais barato que separado.", duracao: 75, preco: 90, maisPedido: true, icone: "coroa" },
     { id: "corte-barba-sobrancelha", categoria: "combos", nome: "Corte + barba + sobrancelha", descricao: "Saída completa, da cabeça à barba.", duracao: 85, preco: 105, icone: "coroa" },
-    { id: "camuflagem", categoria: "quimica", nome: "Camuflagem", descricao: "Disfarce natural dos fios brancos, no cabelo ou na barba.", duracao: 30, preco: 50, icone: "frasco" },
-    { id: "luzes", categoria: "quimica", nome: "Luzes", descricao: "Mechas e reflexos sob medida.", duracao: 120, preco: 150, aPartirDe: true, icone: "frasco" },
-    { id: "platinado", categoria: "quimica", nome: "Platinado", descricao: "Descoloração global com matização.", duracao: 180, preco: 220, aPartirDe: true, icone: "frasco" },
-    { id: "alisamento", categoria: "quimica", nome: "Alisamento / selagem", descricao: "Fios alinhados e sem frizz.", duracao: 60, preco: 100, aPartirDe: true, icone: "frasco" },
-    { id: "hidratacao-capilar", categoria: "tratamentos", nome: "Hidratação capilar", descricao: "Reposição de massa e brilho.", duracao: 20, preco: 40, icone: "gota" },
-    { id: "hidratacao-barba", categoria: "tratamentos", nome: "Hidratação de barba", descricao: "Barba macia, sem coceira.", duracao: 15, preco: 30, icone: "gota" },
   ],
 
   // Quando a pessoa escolhe os serviços separados, sugerimos o combo.
@@ -85,9 +77,6 @@ window.DATA_011 = {
     { servico: "corte" },
     { servico: "barba" },
     { servico: "corte-barba", destaque: true },
-    { servico: "camuflagem" },
-    { grupo: ["luzes", "platinado", "alisamento"], nome: "Química", descricao: "Luzes, platinado, alisamento e selagem.", categoria: "quimica" },
-    { grupo: ["hidratacao-capilar", "hidratacao-barba"], nome: "Hidratação", descricao: "Tratamento para cabelo, couro cabeludo e barba.", categoria: "tratamentos" },
     { servico: "sobrancelha" },
     { servico: "pezinho" },
   ],
@@ -95,6 +84,6 @@ window.DATA_011 = {
   // Clube 011 — sugestão de planos da Ribeiro & Bernardini.
   planos: [
     { nome: "Corte ilimitado", preco: 149, selo: "Mais escolhido", itens: ["Cortes ilimitados no mês", "Agendamento prioritário", "10% off nos demais serviços"] },
-    { nome: "Corte + barba ilimitados", preco: 229, selo: "Completo", destaque: true, itens: ["Corte e barba ilimitados", "Agendamento prioritário", "15% off em química e hidratação"] },
+    { nome: "Corte + barba ilimitados", preco: 229, selo: "Completo", destaque: true, itens: ["Corte e barba ilimitados", "Agendamento prioritário", "Sobrancelha inclusa"] },
   ],
 };

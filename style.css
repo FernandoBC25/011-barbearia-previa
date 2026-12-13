@@ -651,8 +651,79 @@ legend { font-size: 14px; font-weight: 600; margin-bottom: 8px; padding: 0; }
   .cat .sv h3 { font-size: 18px; }
 }
 @media (min-width: 1180px) { .svc-layout.with-side { grid-template-columns: minmax(0, 1fr) 340px; gap: 32px; } }
+
+/* ---------- cada serviço numa caixa própria dentro da caixa da categoria ---------- */
+.cat { padding: 18px 16px 16px; }
+.cat .svc-list { display: grid; gap: 10px; grid-template-columns: 1fr; }
+.cat .sv { background: var(--p2); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: flex; box-shadow: none; }
+.cat .sv.on { border-color: var(--neon); background: linear-gradient(160deg, #122039, var(--p2) 70%); box-shadow: none; padding-left: 14px; }
+.cat .sv .t { display: flex; flex-direction: column; flex: 1; min-width: 0; padding: 0; }
+.sv-head { display: flex; align-items: center; gap: 10px; }
+.cat .sv .ic { width: 34px; height: 34px; border-radius: 9px; background: var(--p); }
+.cat .sv p { margin: 6px 0 10px; }
+.cat .sv .m { margin-top: auto; }
+.cat .sv .add { position: static; transform: none; margin-left: auto; }
 @media (min-width: 720px) {
-  .cat .sv .t { position: relative; padding-right: 132px; }
-  .cat .sv .add { position: absolute; right: 0; top: 50%; transform: translateY(-50%); margin: 0; }
-  .cat .sv p { margin-bottom: 4px; }
+  .cat-grid { grid-template-columns: 1fr 1fr; align-items: stretch; }
+  .cat-wide { grid-column: 1 / -1; }
+  .cat-wide .svc-list { grid-template-columns: 1fr 1fr; }
 }
+@media (min-width: 1180px) {
+  .svc-layout:not(.with-side) .cat-wide .svc-list { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* ---------- botão de tema ---------- */
+.theme-btn { width: 44px; height: 44px; flex: none; border-radius: 12px; border: 1px solid var(--line2); background: var(--p); color: var(--ink); display: grid; place-items: center; cursor: pointer; }
+.theme-btn:hover { border-color: var(--neon); color: var(--neon); }
+.nav .theme-btn { margin-left: auto; margin-right: -6px; }
+.flow-bar .theme-btn { margin-left: auto; }
+.flow-bar h1 { flex: 1; }
+.login-card { position: relative; }
+.login-card .theme-btn { position: absolute; top: 14px; right: 14px; }
+@media (min-width: 960px) {
+  .nav-menu, .nav-menu.open { margin-left: auto; order: 1; }
+  .nav .theme-btn { order: 2; margin: 0 0 0 4px; }
+}
+.flow-bar .back svg { stroke: var(--ink); }
+
+/* =================================================================
+   Tema claro (branco e azul)
+   ================================================================= */
+html[data-theme="light"] {
+  --bg: #f5f8fd; --bg2: #eef3fb; --p: #ffffff; --p2: #f3f7fd; --line: #dbe3ef; --line2: #c5d1e3;
+  --ink: #0d1b33; --ink2: #2c3a52; --mut: #56647b; --chrome: #3d4d69; --neon: #1757d6; --ok: #0f7a4d; --err: #c62828;
+  color-scheme: light;
+}
+html[data-theme="light"] .chrome { background: linear-gradient(180deg, #2f5fb8 0%, #0d1b33 55%, #1f4fa8 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+html[data-theme="light"] .logo svg path, html[data-theme="light"] .login-brand svg path { fill: #1f4fa8; stroke: #1f4fa8; }
+html[data-theme="light"] .logo svg rect, html[data-theme="light"] .login-brand svg rect { fill: #0d1b33; }
+html[data-theme="light"] .note, html[data-theme="light"] .demo-note { color: var(--mut); }
+html[data-theme="light"] .nav-menu.open { background: #fff; box-shadow: 0 20px 40px #1a3f8a22; }
+html[data-theme="light"] .nav-menu li a[aria-current="page"], html[data-theme="light"] .nav-menu li a:hover, html[data-theme="light"] .site-footer a:hover { color: var(--ink); }
+html[data-theme="light"] .btn-ghost { border-color: var(--line2); }
+html[data-theme="light"] .hero-lead, html[data-theme="light"] .about p, html[data-theme="light"] .page-hero p, html[data-theme="light"] .done .lead { color: var(--ink2); }
+html[data-theme="light"] .card-feat, html[data-theme="light"] .plan-feat, html[data-theme="light"] .plan-active, html[data-theme="light"] .sv.on, html[data-theme="light"] .cat .sv.on { background: linear-gradient(160deg, #e2ecff, #fff 65%); }
+html[data-theme="light"] .page-hero { background: radial-gradient(70% 140% at 85% 0%, #d6e4ff 0%, #f5f8fd 60%); }
+html[data-theme="light"] .login-page { background: radial-gradient(80% 60% at 50% 0%, #d6e4ff 0%, #f5f8fd 65%); }
+html[data-theme="light"] .tip, html[data-theme="light"] .copy-status { color: #17407f; }
+html[data-theme="light"] .tip .btn { color: var(--ink); }
+html[data-theme="light"] .demo-pill, html[data-theme="light"] .status.sinal { color: #7a4f00; background: #fff4dc; border-color: #e8c27a; }
+html[data-theme="light"] .warn { color: #6b4500; background: #fff4dc; border-color: #e8c27a; }
+html[data-theme="light"] .toast { background: #fff; }
+html[data-theme="light"] .flow-shell { background: var(--bg2); }
+html[data-theme="light"] .it .ck, html[data-theme="light"] .pay .r { border-color: #8a96a8; }
+html[data-theme="light"] .sv .ic { border-color: var(--line); }
+html[data-theme="light"] .pop { background: #0d1b33; color: #fff; }
+html[data-theme="light"] .day:disabled b, html[data-theme="light"] .slot:disabled { color: #9aa5b5; }
+html[data-theme="light"] .site-header, html[data-theme="light"] .side, html[data-theme="light"] .flow-foot { box-shadow: none; }
+html[data-theme="light"] .side, html[data-theme="light"] .login-card, html[data-theme="light"] .hero-art, html[data-theme="light"] dialog { box-shadow: 0 18px 50px #1a3f8a1f; }
+html[data-theme="light"] dialog::backdrop { background: rgba(13, 27, 51, .45); }
+@media (max-width: 959px) {
+  html[data-theme="light"] .side, html[data-theme="light"] .mobile-cta, html[data-theme="light"] .flow-foot { background: rgba(255, 255, 255, .97); }
+}
+
+/* foto do Gui */
+.photo-slot.has-photo { border: 1px solid var(--line); background: #1a1d22; overflow: hidden; padding: 0; }
+.photo-slot.has-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; display: block; }
+html[data-theme="light"] .ic svg { stroke: #1f4fa8; }
+html.no-tr *, html.no-tr *::before, html.no-tr *::after { transition: none !important; }
